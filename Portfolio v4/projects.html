@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keshav | Projects</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@700&family=Roboto+Slab:wght@500&family=Oswald:wght@700&family=Dosis:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    /* GLOBAL */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: #0d0d0d;
+      font-family: 'Roboto Slab', serif;
+      color: #e8faff;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(15, 25, 30, 0.7);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+      padding: 0.7rem 0;
+      display: flex;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar a {
+      color: #00ffc3;
+      font-family: 'Kanit', sans-serif;
+      font-size: 1.4rem;
+      margin: 0 2rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .navbar a:hover,
+    .navbar a.active {
+      color: #00ffe0;
+      text-shadow: 0 0 10px #00ffe0;
+    }
+
+    /* HEADER */
+    .page-header {
+      text-align: center;
+      padding: 6vh 0 3vh;
+      font-family: 'Oswald', sans-serif;
+      font-size: 3rem;
+      color: #00ffe0;
+      text-shadow: 0 0 15px #00ffe0;
+      letter-spacing: 0.05em;
+    }
+
+    /* PROJECT GRID */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      padding: 2rem 6vw;
+    }
+
+    .card {
+      background: rgba(20, 25, 30, 0.6);
+      border: 1px solid rgba(0, 255, 255, 0.1);
+      border-radius: 1rem;
+      overflow: hidden;
+      transition: 0.4s ease;
+      transform: translateY(40px);
+      opacity: 0;
+    }
+
+    .card.show {
+      transform: translateY(0);
+      opacity: 1;
+      transition: 0.8s ease;
+    }
+
+    .card:hover {
+      border-color: #00ffe0;
+      box-shadow: 0 0 25px rgba(0,255,255,0.3);
+      transform: translateY(-10px);
+    }
+
+    .card img {
+      height: 200px;
+      object-fit: cover;
+      filter: brightness(0.8);
+      transition: 0.3s ease;
+    }
+    .card:hover img {
+      filter: brightness(1);
+      cursor:pointer
+    }
+
+    .card-body {
+      padding: 1rem 1.3rem;
+    }
+    .card-title {
+      font-family: 'Dosis', sans-serif;
+      color: #79e8d5;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .card-text {
+      font-size: 0.95rem;
+      color: #b9d5d1;
+      text-align: justify;
+      line-height: 1.6;
+    }
+
+    .card a {
+      color: #00ffe0;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .card a:hover {
+      text-decoration: underline;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 4rem;
+      background: linear-gradient(180deg, rgba(20,30,35,0.8), #0d0d0d);
+      border-top: 2px solid #00ffe0;
+      text-align: center;
+      padding: 2rem 0;
+      color: #79e8d5;
+    }
+    footer h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 10px #00ffe0;
+    }
+    .socials img {
+      width: 5rem;
+      margin: 0 1rem;
+      filter: grayscale(.7);
+      transition: 0.3s ease;
+    }
+    .socials img:hover {
+      filter: grayscale(0) drop-shadow(0 0 10px #00ffe0);
+      transform: scale(1.1);
+    }
+
+    .version-links a {
+      display: inline-block;
+      color: #01d9bc;
+      text-decoration: none;
+      font-family: 'Kanit', sans-serif;
+      font-size: 1.7rem;
+      transition: 0.3s;
+    }
+    .version-links a:hover {
+      color: #00ffe0;
+      text-shadow: 0 0 10px #00ffe0;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .page-header { font-size: 2.4rem; }
+      .navbar a { font-size: 1.1rem; margin: 0 1rem; }
+      .card-title { font-size: 1.3rem; }
+      footer h4 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="projects.html" class="active">Projects</a>
+  </nav>
+
+  <!-- HEADER -->
+  <h1 class="page-header">PROJECT SHOWCASE</h1>
+
+  <!-- PROJECT GRID -->
+  <div class="project-grid">
+    <!-- CARD TEMPLATE (You can duplicate this easily) -->
+    <div class="card">
+      <img src="images/projects/snake.jpg" alt="2 Player Snakes Game">
+      <div class="card-body">
+        <h5 class="card-title">2 Player Snakes Game</h5>
+        <p class="card-text">A dual-player snake game built using Pygame and Pillow, inspired by the classic slither.io. Compete using Arrow Keys and WASD!</p>
+        <a href="https://github.com/KshavCode/AdvanceTwoPlayerSnakes" target="_blank">Source Code →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/projects/physiotherapy.webp" alt="Ai-physiotherapy">
+      <div class="card-body">
+        <h5 class="card-title">AI PhysioTherapy</h5>
+        <p class="card-text">A mobile app developed using React Native, FastAPI, mediapipe to help people exercise in a better form as it scans your poses and generates a report based on that!</p>
+        <a href="https://https://github.com/KshavCode/Therapease" target="_blank">Source Code →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/projects/bot.jpg" alt="Discord Bot">
+      <div class="card-body">
+        <h5 class="card-title">Discord Bot</h5>
+        <p class="card-text">A powerful multi-command Discord bot built with Discord.py, featuring slash commands, moderation tools, and more.</p>
+        <a href="https://bit.ly/3q7hDBB" target="_blank">Invite →</a>
+      </div>
+    </div>
+    
+    <div class="card">
+      <img src="images/projects/learn.png" alt="Learn-react-native">
+      <div class="card-body">
+        <h5 class="card-title">Learn React Native App</h5>
+        <p class="card-text">What if a single app contains the info about different components of the React Native?</p>
+        <a href="https://github.com/KshavCode/Learn-React-Native" target="_blank">Source Code →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/projects/file.jpg" alt="File-Organizer">
+      <div class="card-body">
+        <h5 class="card-title">File Organizer</h5>
+        <p class="card-text">Are your files really messy? Here is the one tap solution to 'sort and store in a folder' solution! You can have CLI or app based interface and with just one click, whoosh!</p>
+        <a href="https://github.com/KshavCode/FileOrganiser" target="_blank">Source Code →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/projects/cursor.png" alt="Cursor-control-using-finger">
+      <div class="card-body">
+        <h5 class="card-title">Cursor Control with Finger</h5>
+        <p class="card-text">Integrated with mediapipe, makes you take control of the mouse using your index finger and handles click events!</p>
+        <a href="https://github.com/KshavCode/Control-Cursor-with-finger" target="_blank">Source Code →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/projects/profile.jpg" alt="Profile-system">
+      <div class="card-body">
+        <h5 class="card-title">Profile ID Generator</h5>
+        <p class="card-text">Here you get a customized way of creating and generating your ID card using Pillow and the art of data storage! The ID cards generated are saved and you can also use the links of images you want in your card! </p>
+        <a href="https://github.com/KshavCode/ProfileSystem" target="_blank">Source Code →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/projects/price.jpeg" alt="Price-tracker">
+      <div class="card-body">
+        <h5 class="card-title">Price Tracker</h5>
+        <p class="card-text">A useful terminal app which saves the link of products that you wanna buy on Amazon and creates a graph to help you get the lowest price.</p>
+        <a href="https://github.com/KshavCode/Price-Tracker" target="_blank">Source Code →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/projects/data_visualization.jpg" alt="Data Visualization">
+      <div class="card-body">
+        <h5 class="card-title">Data Visualization</h5>
+        <p class="card-text">A collection of different categories of dataset, used to create graphs and extract meaningful insights. Also contains research document and ppt on each topic.</p>
+        <a href="https://github.com/KshavCode/Data-Viz-Pack" target="_blank">Source Code →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/projects/minesweeper.jpg" alt="Mine-sweeper">
+      <div class="card-body">
+        <h5 class="card-title">Minesweeper</h5>
+        <p class="card-text">A GUI project, helps you to understand the concepts of recursion. Can you complete the puzzle in the least amount of time?.</p>
+        <a href="https://github.com/KshavCode/Minesweeper" target="_blank">Source Code →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/projects/math.jpg" alt="Timed-math-quiz">
+      <div class="card-body">
+        <h5 class="card-title">Timed Math Quiz</h5>
+        <p class="card-text">Another GUI based app to implement a math quiz and display a scoreboard based on most correct with least time!</p>
+        <a href="https://github.com/KshavCode/Timed-Math-Quiz" target="_blank">Source Code →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/projects/volume.jpg" alt="Volume-controller-using-finger">
+      <div class="card-body">
+        <h5 class="card-title">Volume Control with Finger</h5>
+        <p class="card-text">Integrated with mediapipe, makes you take control of the device volume using your index finger!</p>
+        <a href="https://github.com/KshavCode/Volume-Controller-using-Finger" target="_blank">Source Code →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/projects/hangman.jpg" alt="Hangman">
+      <div class="card-body">
+        <h5 class="card-title">Classic Hangman</h5>
+        <p class="card-text">A CLI + GUI based project which involves the user to guess the whole word by guessing alphabet by alphabet with 6 lives provided.</p>
+        <a href="https://github.com/KshavCode/Hangman-Project" target="_blank">Source Code →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/projects/weather.jpg" alt="Weather-app">
+      <div class="card-body">
+        <h5 class="card-title">Weather App</h5>
+        <p class="card-text">A beginner project which teaches you the usage of API along with GUI development. The app is only for Desktops currently.</p>
+        <a href="https://github.com/KshavCode/Weather-App" target="_blank">Source Code →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/projects/movie.jpg" alt="Movie-recommendation-system">
+      <div class="card-body">
+        <h5 class="card-title">Movie Recommender</h5>
+        <p class="card-text">Provides top 10 movies to watch based on the user's watch history. A beginner and simple machine learning project which uses dataset from Kaggle</p>
+        <a href="https://github.com/KshavCode/Movie-Recommender" target="_blank">Source Code →</a>
+      </div>
+    </div>
+
+  </div>
+
+
+  <p style="text-align:center; margin: 2rem; color:#00ffe0; font-family:'Kanit',sans-serif;">More projects coming soon...</p>
+
+  <!-- FOOTER -->
+  <footer>
+    <h4>CONNECT WITH ME</h4>
+    <div class="socials">
+      <a href="https://github.com/KshavCode" target="_blank"><img src="images/socials/icon1.png" alt="GitHub"></a>
+      <a href="https://instagram.com/sample_txt" target="_blank"><img src="images/socials/icon2.png" alt="Instagram"></a>
+      <a href="https://discord.gg/An5cWwhQdY" target="_blank"><img src="images/socials/icon33.png" alt="Discord"></a>
+      <a href="https://www.linkedin.com/in/keshav-pal-459945370/" target="_blank"><img src="images/socials/icon3.png" alt="LinkedIn"></a>
+    </div>
+    <div class="version-links">
+      <a href="https://kshavcode.github.io/Portfolio/V1/" target="_blank">V1</a> |
+      <a href="https://kshavcode.github.io/Portfolio/V2/" target="_blank">V2</a> |
+      <a href="https://kshavcode.github.io/Portfolio/V3/" target="_blank">V3</a>
+    </div>
+  </footer>
+
+  <script>
+    // Fade-in Animation on Scroll
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: .2 });
+    cards.forEach(card => observer.observe(card));
+  </script>
+</body>
+</html>

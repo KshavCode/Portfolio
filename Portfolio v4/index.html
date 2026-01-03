@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+  <title>Keshav | Home</title>
+
+  <!-- Bootstrap + Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@700&family=Roboto+Slab:wght@500&family=Oswald:wght@700&family=Dosis:wght@700&family=IBM+Plex+Sans:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== GLOBAL ===== */
+    body {
+      background-color: #0d0d0d;
+      color: #e8faff;
+      font-family: 'Roboto Slab', serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background: rgba(15, 25, 30, 0.7);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+      padding: 0.7rem 0;
+      display: flex;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar a {
+      color: #00ffc3;
+      font-family: 'Kanit', sans-serif;
+      font-size: 1.4rem;
+      margin: 0 2rem;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .navbar a:hover,
+    .navbar a.active {
+      color: #00ffe0;
+      text-shadow: 0 0 10px #00ffe0;
+    }
+
+    /* ===== HERO / CAROUSEL ===== */
+    .carousel-inner {
+      position: relative;
+    }
+
+    .carousel-item img {
+      height: 85vh;
+      object-fit: cover;
+      filter: brightness(0.5);
+    }
+
+    /* Overlay Gradient */
+    .carousel-inner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(15,15,15,0.1) 0%, rgba(15,15,15,0.9) 100%);
+      z-index: 1;
+    }
+
+    /* ===== HERO TEXT ===== */
+    #title1, #title2, #subtitle {
+      position: absolute;
+      z-index: 2;
+      left: 5vw;
+      opacity: 0;
+      animation: fadeInUp 1.5s ease forwards;
+    }
+
+    #title1 {
+      top: 22vh;
+      font-size: 8vw;
+      font-family: 'Oswald', sans-serif;
+      color: #00ffe0;
+      animation-delay: 0.4s;
+      letter-spacing: 0.05em;
+    }
+
+    #title2 {
+      top: 40vh;
+      font-size: 8vw;
+      font-family: 'Oswald', sans-serif;
+      color: #fff;
+      text-shadow: 0 0 20px #00ffe0;
+      animation-delay: 0.8s;
+    }
+
+    #subtitle {
+      top: 63vh;
+      font-size: 2vw;
+      font-family: 'IBM Plex Sans', sans-serif;
+      color: #9dd4ff;
+      letter-spacing: 0.7vw;
+      animation-delay: 1.2s;
+    }
+
+    @keyframes fadeInUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    section.about {
+      width:85vw;
+      margin: 5rem auto;
+      padding: 2rem 3rem;
+      border: 1px solid rgba(0,255,255,0.15);
+      background: rgba(20,25,30,0.4);
+      border-radius: 1rem;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 25px rgba(0,255,255,0.1);
+      animation: fadeIn 1.5s ease;
+    }
+
+    section.about:hover {
+      box-shadow: 0 0 30px rgba(0,255,255,0.3);
+      transition: 0.4s;
+    }
+
+    section.about p {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 1.4rem;
+      color: #b9d5d1;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+      text-align: justify;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      margin-top: 4rem;
+      background: linear-gradient(180deg, rgba(20,30,35,0.8), #0d0d0d);
+      border-top: 2px solid #00ffe0;
+      text-align: center;
+      padding: 2rem 0;
+      color: #79e8d5;
+    }
+    footer h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 10px #00ffe0;
+    }
+    .socials img {
+      width: 5rem;
+      margin: 0 1rem;
+      filter: grayscale(.7);
+      transition: 0.3s ease;
+    }
+    .socials img:hover {
+      filter: grayscale(0) drop-shadow(0 0 10px #00ffe0);
+      transform: scale(1.1);
+    }
+
+    .version-links a {
+      display: inline-block;
+      color: #01d9bc;
+      text-decoration: none;
+      font-family: 'Kanit', sans-serif;
+      font-size: 1.7rem;
+      transition: 0.3s;
+    }
+    .version-links a:hover {
+      color: #00ffe0;
+      text-shadow: 0 0 10px #00ffe0;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      #title1 { top: 20vh; font-size: 13vw; }
+      #title2 { top: 38vh; font-size: 13vw; }
+      #subtitle { top: 58vh; font-size: 4vw; letter-spacing: 1vw; }
+      section.about { margin: 3rem 1rem; padding: 2rem; }
+      section.about p { font-size: 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <a href="index.html" class="active">Home</a>
+    <a href="projects.html">Projects</a>
+  </nav>
+
+  <!-- ===== HERO CAROUSEL ===== -->
+  <div id="carouselExampleSlidesOnly" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-pause="false">
+    <div class="carousel-inner">
+      <div class="carousel-item active" data-bs-interval="6000">
+        <img src="images/canvas/img1.png" class="d-block w-100" alt="img1">
+      </div>
+      <div class="carousel-item" data-bs-interval="6000">
+        <img src="images/canvas/img2.png" class="d-block w-100" alt="img2">
+      </div>
+      <div class="carousel-item" data-bs-interval="6000">
+        <img src="images/canvas/img4.png" class="d-block w-100" alt="img4">
+      </div>
+      <div class="carousel-item" data-bs-interval="6000">
+        <img src="images/canvas/img5.png" class="d-block w-100" alt="img5">
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HERO TEXT ===== -->
+  <h2 id="title1">I AM</h2>
+  <h2 id="title2">KESHAV</h2>
+  <h4 id="subtitle">Growing everyday!</h4>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="about">
+    <p>
+      A Computer Science student and programmer who’s always exploring how technology can solve real problems. 
+      I enjoy working on projects that mix logic with creativity — from automating everyday tasks to building clean, functional apps and data-driven solutions.
+    </p>
+    <p>
+      I’ve got hands-on experience in Python, SQL, and front-end web development, and I’m currently expanding my skills in areas like machine learning and Android development. I like understanding how things work under the hood whether it’s optimizing code, structuring data efficiently, or experimenting with new tech stacks. 
+      I believe in learning by doing, keeping things simple, and writing code that’s both smart and maintainable. My long-term goal is to grow as a data analyst and developer who builds tools that actually make people’s lives easier.
+    </p>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <h4>CONNECT WITH ME</h4>
+    <div class="socials">
+      <a href="https://github.com/KshavCode" target="_blank"><img src="images/socials/icon1.png" alt="GitHub"></a>
+      <a href="https://instagram.com/huh.whatt" target="_blank"><img src="images/socials/icon2.png" alt="Instagram"></a>
+      <a href="https://discord.gg/An5cWwhQdY" target="_blank"><img src="images/socials/icon33.png" alt="Discord"></a>
+      <a href="https://www.linkedin.com/in/keshav-pal-459945370/" target="_blank"><img src="images/socials/icon3.png" alt="LinkedIn"></a>
+    </div>
+    <div class="version-links">
+      <a href="https://kshavcode.github.io/Portfolio/portfolio.html" target="_blank">V1</a> |
+      <a href="https://kshavcode.github.io/Portfolio-V2/portfolio2.html" target="_blank">V2</a> |
+      <a href="https://kshavcode.github.io/PortfolioV3/" target="_blank">V3</a>
+    </div>
+  </footer>
+
+  <!-- ===== BOOTSTRAP JS ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
